@@ -20,7 +20,7 @@ This will allow you to easily expose the container services under different (sub
 
 Take note of the vhost volume at the bottom of the compose file. This configuration syncs the local folder `/opt/gitlab/nginx/vhost.d/` with the nginx containers. This allows for easy use of [custom nginx configuration per-VIRTUAL_HOST](https://github.com/nginx-proxy/nginx-proxy#per-virtual_host) if needed.
 
-:arrow_right: [docker-compose-nginx-proxy.yml](../../blob/main/docker-compose-nginx-proxy.yml)
+:arrow_right: [docker-compose-nginx-proxy.yml](../blob/main/docker-compose-nginx-proxy.yml)
 
 **Sources:**
 - https://github.com/nginx-proxy/nginx-proxy
@@ -32,7 +32,7 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 ➡️ https://docs.gitlab.com/ee/install/docker.html#set-up-the-volumes-location
 
 2. Install GitLab using Docker Compose<br>
-:arrow_right: [docker-compose-gitlab.yml](../../blob/main/docker-compose-gitlab.yml) (👷 contains `mydomain.com`)
+:arrow_right: [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml) (👷 contains `mydomain.com`)
 
 **Sources:**
 - https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose
