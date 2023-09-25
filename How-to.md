@@ -27,7 +27,7 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 - https://github.com/nginx-proxy/acme-companion/blob/main/docs/Docker-Compose.md
 
 
-## 2. Install GitLab using Docker compose
+## 3. Install GitLab using Docker compose
 1. Set up the volumes location<br>
 ➡️ https://docs.gitlab.com/ee/install/docker.html#set-up-the-volumes-location
 
@@ -36,8 +36,28 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 
 3. Check the public accessibility at your domain
 
-4. Get the root password
-➡️ Check the `initial_root_password` file via `sudo cat /srv/gitlab/config/initial_root_password`, it should include the root password that you can use for logging in to the "root" account.
+4. Get the root password<br>
+➡️ In the file `initial_root_password` (accessible via `sudo cat /srv/gitlab/config/initial_root_password`) should be the root password that you can use for logging in to the "root" account.
+
+5. Configure sign-up restrictions<br>
+➡️ At `/admin/application_settings/general#js-signup-settings` you should disable new, unapproved sign-ups for your GitLab server.
 
 **Sources:**
 - https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose
+
+## 4. Create and register GitLab runners
+GitLab runners can be created and ran on any server! Not just the root one, which hosts the GitLab server.
+
+1. Create a new Docker GitLab runner<br>
+➡️ [docker-compose-gitlab-runner.yml](../blob/main/docker-compose-gitlab-runner.yml)
+
+2. Register the GitLab runner<br>
+➡️ In the admin settings at `/admin/runners/new` "create" a new GitLab runner.<br>
+➡️ After submitting the form, **remember/copy** the runner token `glrt-***`, which is shown on the confirmation page.<br>
+➡️ On the server where you created the Docker GitLab runner, run `docker compose exec gitlab-runner gitlab-runner register` (where the first `gitlab-runner` is the container name of the runner):
+    - It will ask you for the public URL of your GitLab server _(`https://gitlab.mydomain.com/`)_
+    - and a runner authentication token _(that's the `glrt-***` token from earlier)_.
+
+**Sources:**
+- https://docs.gitlab.com/runner/install/docker.html
+- https://docs.gitlab.com/runner/register/index.html#docker
