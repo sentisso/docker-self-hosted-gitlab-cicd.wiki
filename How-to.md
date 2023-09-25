@@ -61,6 +61,9 @@ GitLab runners can be installed and ran on any server! Not just the root one, wh
 4. Check the availability of the runner<br>
 ➡️ At `/admin/runners` it should have a status of "Online", including some information about the server where you deployed the runner at.
 
+5. Add SSH keys<br>
+➡️ At `/-/profile/keys` add an SSH key that will allow you to actually push code to your GitLab server
+
 **Sources:**
 - https://docs.gitlab.com/runner/install/docker.html
 - https://docs.gitlab.com/runner/register/index.html#docker
