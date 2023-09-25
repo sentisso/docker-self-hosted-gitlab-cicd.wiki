@@ -45,10 +45,10 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 **Sources:**
 - https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose
 
-## 4. Create and register GitLab runners
-GitLab runners can be created and ran on any server! Not just the root one, which hosts the GitLab server.
+## 4. install and register GitLab runners
+GitLab runners can be installed and ran on any server! Not just the root one, which hosts the GitLab server.
 
-1. Create a new Docker GitLab runner<br>
+1. Install a new Docker GitLab runner<br>
 ➡️ [docker-compose-gitlab-runner.yml](../blob/main/docker-compose-gitlab-runner.yml)
 
 2. Register the GitLab runner<br>
@@ -57,6 +57,9 @@ GitLab runners can be created and ran on any server! Not just the root one, whic
 ➡️ On the server where you created the Docker GitLab runner, run `docker compose exec gitlab-runner gitlab-runner register` (where the first `gitlab-runner` is the container name of the runner):
     - It will ask you for the public URL of your GitLab server _(`https://gitlab.mydomain.com/`)_
     - and a runner authentication token _(that's the `glrt-***` token from earlier)_.
+
+4. Check the availability of the runner<br>
+➡️ At `/admin/runners` it should have a status of "Online", including some information about the server where you deployed the runner at.
 
 **Sources:**
 - https://docs.gitlab.com/runner/install/docker.html
