@@ -32,7 +32,12 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 ➡️ https://docs.gitlab.com/ee/install/docker.html#set-up-the-volumes-location
 
 2. Install GitLab using Docker Compose<br>
-:arrow_right: [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml) (👷 contains `mydomain.com`)
+➡️ [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml) (👷 contains `mydomain.com`)
+
+3. Check the public accessibility at your domain
+
+4. Get the root password
+➡️ Check the `initial_root_password` file via `sudo cat /srv/gitlab/config/initial_root_password`, it should include the root password that you can use for logging in to the "root" account.
 
 **Sources:**
 - https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose
