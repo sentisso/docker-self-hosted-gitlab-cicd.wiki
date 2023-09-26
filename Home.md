@@ -76,9 +76,13 @@ GitLab runners can be installed and ran on any server! Not just the root one, wh
 **2. Register the GitLab runner**<br>
 ➡️ In the admin settings at `/admin/runners/new` "create" a new GitLab runner.<br>
 ➡️ After submitting the form, **remember/copy** the runner token `glrt-***`, which is shown on the confirmation page.<br>
-➡️ On the server where you created the Docker GitLab runner, run `docker compose exec gitlab-runner gitlab-runner register` (where the first `gitlab-runner` is the container name of the runner):
-   - It will ask you for the public URL of your GitLab server _(`https://gitlab.mydomain.com/`)_ (👷 contains `mydomain.com`)
-   - and a runner authentication token _(that's the `glrt-***` token from earlier)_.
+➡️ On the server where you created the Docker GitLab runner, run `docker compose exec gitlab-runner gitlab-runner register` (where the first `gitlab-runner` is the container name of the runner). It will ask you for:
+   - the public URL of your GitLab server: `https://gitlab.mydomain.com/` (👷 contains `mydomain.com`),
+   - runner authentication token: that's the `glrt-***` token from earlier,
+   - runner executor: use `docker`
+   - default image: use `alpine:latest`
+➡️ Add `"/var/run/docker.sock:/var/run/docker.sock:ro"` to `volumes` in the `[runners.docker]` section in `/srv/gitlab-runner/config/config.toml`.
+➡️ Restart the GitLab runner by running `docker compose exec gitlab-runner gitlab-runner restart`
 
 **4. Check the availability of the runner**<br>
 ➡️ At `/admin/runners` it should have a status of "Online", including some information about the server where you deployed the runner at.
