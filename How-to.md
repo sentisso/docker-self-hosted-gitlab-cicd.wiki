@@ -1,18 +1,18 @@
 ## Pre-notes
 1. There's going to be a few individual `docker-compose-__.yml` file examples. So you can either continuously merge them into one final `docker-compose.yml` file or keep them separated. Which ever suits you.
-2. **used constants:**
-   - `/opt/gitlab/` - I'll assume that all the configuration files and/or installed stuff will be at the "root" folder `/opt/gitlab/`, because it seems like the right place to put all the configuration at. So you can either choose your own "root" folder or just accept this one.
-   - `mydomain.com` - this domain name will be used as an example. You need to replace it everywhere with your own, already existing, domain name. The steps that include `mydomain.com` will be marked with "(👷 contains `mydomain.com`)".
+2. used constants:
+   - **`/opt/gitlab/`** - I'll assume that all the configuration files and/or installed stuff will be at the "root" folder `/opt/gitlab/`, because it seems like the right place to put all the configuration at. So you can either choose your own "root" folder or just accept this one.
+   - **`mydomain.com`** - this domain name will be used as an example. You need to replace it everywhere with your own, already existing, domain name. The steps that include `mydomain.com` will be marked with "(👷 contains `mydomain.com`)".
 3. Lines with the ➡️ emoji are the actual steps to take, everything else are just useful notes.
 
 ## 1. Install Docker (with compose)
-1. Install Docker engine<br>
+**1. Install Docker engine**<br>
 :arrow_right: https://docs.docker.com/engine/install/
 
-2. Install Docker compose<br>
+**2. Install Docker compose**<br>
 :arrow_right: https://docs.docker.com/compose/install/
 
-3. Create a common Docker network `gitlab`<br>
+**3. Create a common Docker network `gitlab`**<br>
 :arrow_right: `$ docker network create -d bridge gitlab`
 
 ## 2. Setup nginx-proxy and SSL
@@ -28,42 +28,74 @@ Take note of the vhost volume at the bottom of the compose file. This configurat
 
 
 ## 3. Install GitLab using Docker compose
-1. Set up the volumes location<br>
+**1. Set up the volumes location**<br>
 ➡️ https://docs.gitlab.com/ee/install/docker.html#set-up-the-volumes-location
 
-2. Install GitLab using Docker Compose<br>
+**2. Install GitLab using Docker Compose**<br>
 ➡️ [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml) (👷 contains `mydomain.com`)
 
-3. Check the public accessibility at your domain
+**3. Check the public accessibility of the GitLab server**
 
-4. Get the root password<br>
+**4. Get the root password**<br>
 ➡️ In the file `initial_root_password` (accessible via `sudo cat /srv/gitlab/config/initial_root_password`) should be the root password that you can use for logging in to the "root" account.
 
-5. Configure sign-up restrictions<br>
+**5. Configure sign-up restrictions**<br>
 ➡️ At `/admin/application_settings/general#js-signup-settings` you should disable new, unapproved sign-ups for your GitLab server.
+
+**6. Add SSH keys**<br>
+➡️ At `/-/profile/keys` add an SSH key that will allow you to actually push code to your GitLab server. See https://docs.gitlab.com/16.4/ee/user/ssh.html.
+➡️ Add SSH config: (👷 contains `mydomain.com`)
+```
+Host gitlab.mydomain.com
+    HostName <your_server_IP>
+    PreferredAuthentications publickey
+    IdentityFile ~/.ssh/gitlab_iusethisfortesting_sentisso
+```
+_`HostName` can be left out if your DNS servers support the SSH protocol (for example Proxied Cloudflare does not)._
+
+**7. Disable Auto DevOps**<br>
+➡️ At `/admin/application_settings/ci_cd#js-ci-cd-settings` uncheck the "Default to Auto DevOps pipeline for all projects" option to disable Auto DevOps at the instance level.
+
+**8. Enable large body uploads**<br>
+This is especially useful when you want to import projects from other sources.
+
+➡️ Create file `/opt/gitlab/nginx/vhost.d/gitlab.mydomain.com` with the following contents: (👷 contains `mydomain.com`)
+```
+client_max_body_size 64m;
+```
 
 **Sources:**
 - https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose
 
-## 4. install and register GitLab runners
+## 4. Install and register GitLab runners
 GitLab runners can be installed and ran on any server! Not just the root one, which hosts the GitLab server.
 
-1. Install a new Docker GitLab runner<br>
+**1. Install a new Docker GitLab runner**<br>
 ➡️ [docker-compose-gitlab-runner.yml](../blob/main/docker-compose-gitlab-runner.yml)
 
-2. Register the GitLab runner<br>
+**2. Register the GitLab runner**<br>
 ➡️ In the admin settings at `/admin/runners/new` "create" a new GitLab runner.<br>
 ➡️ After submitting the form, **remember/copy** the runner token `glrt-***`, which is shown on the confirmation page.<br>
 ➡️ On the server where you created the Docker GitLab runner, run `docker compose exec gitlab-runner gitlab-runner register` (where the first `gitlab-runner` is the container name of the runner):
-    - It will ask you for the public URL of your GitLab server _(`https://gitlab.mydomain.com/`)_
-    - and a runner authentication token _(that's the `glrt-***` token from earlier)_.
+   - It will ask you for the public URL of your GitLab server _(`https://gitlab.mydomain.com/`)_ (👷 contains `mydomain.com`)
+   - and a runner authentication token _(that's the `glrt-***` token from earlier)_.
 
-4. Check the availability of the runner<br>
+**4. Check the availability of the runner**<br>
 ➡️ At `/admin/runners` it should have a status of "Online", including some information about the server where you deployed the runner at.
-
-5. Add SSH keys<br>
-➡️ At `/-/profile/keys` add an SSH key that will allow you to actually push code to your GitLab server
 
 **Sources:**
 - https://docs.gitlab.com/runner/install/docker.html
 - https://docs.gitlab.com/runner/register/index.html#docker
+
+# Recommended next steps
+If you've completed the previous steps, you can start developing and deploying new applications on your self-hosted GitLab server. The following sections are therefore optional, but are recommended and could be pretty useful.
+
+**Sources:**
+- https://docs.gitlab.com/ee/install/next_steps.html
+
+## 5. Configure SMTP
+Configure SMTP for proper email notifications support.<br>
+The `gitlab.rb` file, that you should edit, is located at `/srv/gitlab/config/gitlab.rb`.
+
+➡️ Follow the instructions for your email solution at https://docs.gitlab.com/omnibus/settings/smtp.html<br>
+➡️ Reconfigure the server by running `docker compose exec gitlab gitlab-ctl reconfigure`
