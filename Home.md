@@ -57,13 +57,11 @@ _`HostName` can be left out if your DNS servers support the SSH protocol (for ex
 ➡️ At `/admin/application_settings/ci_cd#js-ci-cd-settings` uncheck the "Default to Auto DevOps pipeline for all projects" option to disable Auto DevOps at the instance level.
 
 **8. Enable large body uploads**<br>
-This is especially useful when you want to:
-- setup the container registry _(`0` needs to be used in this case)_
-- import projects from other sources
+This is especially useful when you want to import projects from other sources.
 
 ➡️ Create file `/opt/gitlab/nginx/vhost.d/gitlab.mydomain.com` with the following contents: (👷 contains `mydomain.com`)
 ```
-client_max_body_size 0;
+client_max_body_size 64m;
 ```
 
 **Sources:**
