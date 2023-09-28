@@ -18,7 +18,7 @@
 ## 2. Setup nginx-proxy and SSL
 This will allow you to easily expose the container services under different (sub)domain names on the same server _(all under SSL thanks to Let's encrypt)_.<br>
 
-Take note of the vhost volume at the bottom of the compose file. This configuration syncs the local folder `/opt/gitlab/nginx/vhost.d/` with the nginx containers. This allows for easy use of [custom nginx configuration per-VIRTUAL_HOST](https://github.com/nginx-proxy/nginx-proxy#per-virtual_host) if needed.
+Take note of the `vhost` volume at the bottom of the compose file. This syncs the local folder `/opt/gitlab/nginx/vhost.d/` with the nginx containers. This allows for easy use of [custom per-VIRTUAL_HOST nginx configuration](https://github.com/nginx-proxy/nginx-proxy#per-virtual_host) if needed.
 
 ➡️ [docker-compose-nginx-proxy.yml](../blob/main/docker-compose-nginx-proxy.yml)
 
