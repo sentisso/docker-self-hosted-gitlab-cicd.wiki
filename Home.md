@@ -37,10 +37,13 @@ This step **needs** to happen before running the GitLab server, so there are no 
 ➡️ Create an A record for the domain `gitlab.mydomain.com`<br>
 ➡️ Create an A record for the domain `registry-gitlab.mydomain.com`
 ### 3.1. Set up the volumes location
+Basically just create the appropriate folders for the GitLab server in your FS, that's the `/data`, `/logs` and `/config` folders in the `$GITLAB_HOME`.<br>
+
 ➡️ https://docs.gitlab.com/ee/install/docker.html#set-up-the-volumes-location
 
 ### 3.2. Install GitLab using Docker Compose (👷 contains `mydomain.com`)
-This `docker-compose` file also includes the configuration for [Container registry](https://docs.gitlab.com/ee/administration/packages/container_registry.html).
+This `docker-compose` file also includes the configuration for [Container registry](https://docs.gitlab.com/ee/administration/packages/container_registry.html).<br>
+**Note:** the used `$GITLAB_HOME` value is the same as in the previous step, so if you've used something other than `/srv/gitlab/`, then edit the compose file accordingly.
 
 ➡️ [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml)<br>
 ➡️ `$ docker compose up -d`
