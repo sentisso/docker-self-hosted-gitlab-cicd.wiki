@@ -28,6 +28,8 @@ Take note of the `vhost` volume at the bottom of the compose file. This syncs th
 
 
 ## 3. Install GitLab using Docker compose
+Well, here we go...
+
 ### 3.0. Prepare DNS records for the GitLab server (👷 contains `mydomain.com`)
 This step **needs** to happen before running the GitLab server, so there are no issues with Let's encrypt.
 
@@ -42,7 +44,7 @@ This `docker-compose` file also includes the configuration for [Container regist
 ➡️ [docker-compose-gitlab.yml](../blob/main/docker-compose-gitlab.yml)
 
 ### 3.3. Check the public accessibility of the GitLab server
-➡ Just, you know... try to access it in your browser.
+➡️ Just, you know... try to access it in your browser.
 
 ### 3.4. Get the root password
 ➡️ In the file `initial_root_password` (accessible via `sudo cat /srv/gitlab/config/initial_root_password`) should be the root password that you can use for logging in to the "root" account.
