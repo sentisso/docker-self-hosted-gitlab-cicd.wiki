@@ -105,6 +105,7 @@ GitLab runners can be installed and ran on any server! Not just the root one, th
 
 ➡️ In the runner's configuration `/srv/gitlab-runner/config/config.toml`, edit the section `[runners.docker]`:
 1. Add `"/var/run/docker.sock:/var/run/docker.sock:ro"` to the `volumes` array,
+3. Add `pull_policy = ["if_not_present"]`
 2. Add `network_mode = "host"`
 3. Add `priviliged = true`
 4. Add a new service _(as a subsection of `[runners.docker]`)_:
@@ -122,6 +123,7 @@ GitLab runners can be installed and ran on any server! Not just the root one, th
 **Sources:**
 - https://docs.gitlab.com/runner/install/docker.html
 - https://docs.gitlab.com/runner/register/index.html#docker
+- https://docs.gitlab.com/runner/executors/docker.html#configure-how-runners-pull-images
 
 # Recommended next steps
 If you've completed the previous steps, you can start developing and deploying new applications on your self-hosted GitLab server. The following sections are therefore optional, but are recommended and could be pretty useful.
